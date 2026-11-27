@@ -1,4 +1,6 @@
 ---
+cover: ../../../src/assets/photos/blog-choisir.jpg
+coverAlt: "Gélules de complément alimentaire posées près d'un flacon, avec des feuilles vertes"
 title: "Comment choisir un complément selon ton besoin"
 description: "Pars de ton besoin, lis la fiche produit et demande conseil en cas de doute."
 lang: fr

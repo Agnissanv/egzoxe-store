@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../Icon.astro';
 import { getPosts, postPath } from '../../lib/blog';
@@ -23,7 +24,19 @@ const posts = await getPosts(lang);
       {
         posts.map((post) => (
           <li class="post">
-            <span class="post-disc" aria-hidden="true" />
+            {post.data.cover ? (
+              <Picture
+                class="post-cover"
+                src={post.data.cover}
+                alt=""
+                widths={[400, 700]}
+                sizes="(min-width: 900px) 360px, 100vw"
+                formats={['avif', 'webp']}
+                loading="lazy"
+              />
+            ) : (
+              <span class="post-disc" aria-hidden="true" />
+            )}
             <h2>
               <a href={postPath(post.data.slug, lang)}>{post.data.title}</a>
             </h2>
@@ -59,6 +72,20 @@ const posts = await getPosts(lang);
 
   .post:hover {
     border-color: var(--green-night);
+  }
+
+  .post :global(.post-cover) {
+    width: calc(100% + 44px);
+    max-width: none;
+    margin: -22px -22px 8px;
+    aspect-ratio: 16 / 10;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+  }
+
+  .post {
+    overflow: hidden;
   }
 
   .post-disc {

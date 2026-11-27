@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../Icon.astro';
 import site from '../../data/site.json';
@@ -31,6 +32,19 @@ const alternate = lang === 'fr' ? { fr: here, en: there } : { fr: there, en: her
       <h1>{post.data.title}</h1>
       <p class="section-lead">{post.data.description}</p>
     </header>
+    {
+      post.data.cover && (
+        <Picture
+          class="cover"
+          src={post.data.cover}
+          alt={post.data.coverAlt ?? ''}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 900px) 760px, 100vw"
+          formats={['avif', 'webp']}
+          loading="eager"
+        />
+      )
+    }
     <div class="prose">
       <Content />
     </div>
@@ -45,6 +59,16 @@ const alternate = lang === 'fr' ? { fr: here, en: there } : { fr: there, en: her
 </BaseLayout>
 
 <style>
+  .page-body :global(.cover) {
+    width: 100%;
+    max-width: 760px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-l);
+    margin-bottom: 28px;
+  }
+
   .crumbs {
     padding-top: 20px;
     font-size: var(--fs-small);

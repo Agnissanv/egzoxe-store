@@ -1,4 +1,6 @@
 ---
+cover: ../../../src/assets/photos/blog-ce-que-font.jpg
+coverAlt: "Two breakfast bowls with oats and fresh fruit"
 title: "Food supplements: what they do, and what they don't"
 description: "A supplement supports your balance; it does not replace treatment or a varied diet."
 lang: en

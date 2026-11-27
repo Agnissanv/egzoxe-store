@@ -48,7 +48,8 @@ const bundles = defineCollection({
 // Pages de texte (à propos, livraison, mentions légales) : un fichier Markdown par langue.
 const pages = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
-  schema: z.object({ title: z.string(), description: z.string() }),
+  schema: ({ image }) =>
+    z.object({ title: z.string(), description: z.string(), cover: image().optional(), coverAlt: z.string().optional() }),
 });
 
 // Articles de blog (dossier content/blog/fr et content/blog/en).
@@ -58,9 +59,11 @@ const blog = defineCollection({
     base: "./content/blog",
     generateId: ({ data }) => `${data.lang}/${data.slug}`,
   }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
+    cover: image().optional(),
+    coverAlt: z.string().optional(),
     lang: z.enum(["fr", "en"]),
     slug: z.string(),
     translationOf: z.string().optional(),

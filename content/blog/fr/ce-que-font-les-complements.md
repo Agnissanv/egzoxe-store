@@ -1,4 +1,6 @@
 ---
+cover: ../../../src/assets/photos/blog-ce-que-font.jpg
+coverAlt: "Deux bols de petit-déjeuner avec des flocons d'avoine et des fruits frais"
 title: "Compléments alimentaires : ce qu'ils font, et ce qu'ils ne font pas"
 description: "Un complément soutient ton équilibre, il ne remplace ni un traitement ni une alimentation variée."
 lang: fr

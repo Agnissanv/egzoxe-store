@@ -1,4 +1,6 @@
 ---
+cover: ../../../assets/photos/a-propos-famille.jpg
+coverAlt: "A smiling family sitting on the grass under the trees"
 title: Who we are
 description: EGZOXÉ store, a YUPI and LIVEGOOD food supplement shop based in Abidjan.
 ---

@@ -1,4 +1,6 @@
 ---
+cover: ../../../src/assets/photos/blog-cure.jpg
+coverAlt: "Breakfast with a fruit bowl and a cup of coffee"
 title: "Following your course well: three simple habits"
 description: "Follow the directions, pick a fixed time and stick to the recommended duration."
 lang: en

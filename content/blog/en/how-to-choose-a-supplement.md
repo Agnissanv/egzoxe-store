@@ -1,4 +1,6 @@
 ---
+cover: ../../../src/assets/photos/blog-choisir.jpg
+coverAlt: "Supplement capsules next to a bottle, with green leaves"
 title: "How to choose a supplement for your need"
 description: "Start from your need, read the product page and ask for advice if in doubt."
 lang: en

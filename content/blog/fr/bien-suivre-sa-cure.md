@@ -1,4 +1,6 @@
 ---
+cover: ../../../src/assets/photos/blog-cure.jpg
+coverAlt: "Petit-déjeuner avec un bol de fruits et une tasse de café"
 title: "Bien suivre sa cure : trois habitudes simples"
 description: "Respecte le mode d'emploi, choisis un moment fixe et suis la durée conseillée."
 lang: fr

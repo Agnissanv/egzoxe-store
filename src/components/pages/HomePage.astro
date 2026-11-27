@@ -1,6 +1,10 @@
 ---
 import { Picture } from 'astro:assets';
 import heroCapsule from '../../assets/brand/hero-capsule.png';
+import photoImmunity from '../../assets/photos/besoin-immunite.jpg';
+import photoDetox from '../../assets/photos/besoin-detox.jpg';
+import photoEnergy from '../../assets/photos/besoin-energie.jpg';
+import photoDigestion from '../../assets/photos/besoin-digestion.jpg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../ProductCard.astro';
 import BundleCard from '../BundleCard.astro';
@@ -21,6 +25,8 @@ const bundles = await getBundles();
 // Produits mis en avant juste sous le héros : les plus demandés d'abord, puis les autres (8 au total).
 const featured = [...products.filter((p) => p.data.featured), ...products.filter((p) => !p.data.featured)].slice(0, 8);
 const shop = route('shop', lang);
+// Photos libres de droits (Unsplash) posées dans le disque de chaque besoin.
+const needPhotos = { immunity: photoImmunity, detox: photoDetox, energy: photoEnergy, digestion: photoDigestion };
 ---
 
 <BaseLayout lang={lang} title={d.meta.homeTitle} description={d.meta.homeDescription} alternate={routePair('home')} current="home">
@@ -92,7 +98,9 @@ const shop = route('shop', lang);
           NEED_ORDER.map((need) => (
             <li>
               <a class="need" href={`${shop}?need=${need}`} style={`--disc: ${needColor(need)}`}>
-                <span class="need-disc" aria-hidden="true" />
+                <span class="need-disc" aria-hidden="true">
+                  <Picture src={needPhotos[need]} alt="" widths={[112, 224]} sizes="112px" formats={['avif', 'webp']} loading="lazy" />
+                </span>
                 <span class="need-text">
                   <span class="need-label">{d.needs[need].label}</span>
                   <span class="need-desc">{d.needs[need].text}</span>
@@ -358,12 +366,20 @@ const shop = route('shop', lang);
     border-color: var(--green-night);
   }
 
+  /* Signature : la photo est posée dans un disque bordé de la couleur du besoin. */
   .need-disc {
     width: 56px;
     height: 56px;
     border-radius: 50%;
+    overflow: hidden;
     background: var(--disc);
-    box-shadow: inset 0 0 0 1px rgb(3 39 16 / 0.12);
+    box-shadow: 0 0 0 3px var(--disc);
+  }
+
+  .need-disc :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .need-text {
@@ -406,8 +422,8 @@ const shop = route('shop', lang);
     }
 
     .need-disc {
-      width: 76px;
-      height: 76px;
+      width: 96px;
+      height: 96px;
     }
 
     .need :global(.need-arrow) {

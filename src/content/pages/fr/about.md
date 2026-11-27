@@ -1,4 +1,6 @@
 ---
+cover: ../../../assets/photos/a-propos-famille.jpg
+coverAlt: "Une famille souriante assise dans l'herbe, sous les arbres"
 title: Qui sommes-nous ?
 description: EGZOXÉ store, boutique de compléments alimentaires YUPI et LIVEGOOD basée à Abidjan.
 ---

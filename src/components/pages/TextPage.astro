@@ -1,6 +1,7 @@
 ---
 // Pages de texte rédigées en Markdown (src/content/pages/<langue>/<page>.md).
 import { getEntry, render } from 'astro:content';
+import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../Icon.astro';
 import site from '../../data/site.json';
@@ -24,6 +25,19 @@ const { Content } = await render(entry);
     <header class="page-head">
       <h1>{entry.data.title}</h1>
     </header>
+    {
+      entry.data.cover && (
+        <Picture
+          class="cover"
+          src={entry.data.cover}
+          alt={entry.data.coverAlt ?? ''}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 900px) 760px, 100vw"
+          formats={['avif', 'webp']}
+          loading="eager"
+        />
+      )
+    }
     <div class="prose">
       <Content />
     </div>
@@ -41,6 +55,16 @@ const { Content } = await render(entry);
 </BaseLayout>
 
 <style>
+  .page-body :global(.cover) {
+    width: 100%;
+    max-width: 760px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-l);
+    margin-bottom: 28px;
+  }
+
   .cta {
     margin-top: 36px;
   }
