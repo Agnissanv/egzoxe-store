@@ -1,0 +1,130 @@
+---
+// « Ton avis » : sans serveur, l'avis part en message WhatsApp pré-rempli.
+// Franck choisit ensuite les avis à publier (fichier src/data/reviews.json).
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+import type { Product } from '../lib/catalog';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  products: Product[];
+}
+const { lang, products } = Astro.props;
+const d = t(lang);
+const sep = d.message.lineSep;
+---
+
+<div class="review-box">
+  <div class="review-text">
+    <h2 class="section-title">{d.review.title}</h2>
+    <p class="section-lead">{d.review.text}</p>
+  </div>
+  <form
+    class="review-form"
+    data-review-form
+    data-number={site.whatsappNumber}
+    data-intro={d.review.intro}
+    data-sep={sep}
+    data-l-name={d.review.msgName}
+    data-l-product={d.review.product}
+    data-l-message={d.review.msgMessage}
+    novalidate
+  >
+    <div class="field">
+      <label for="r-name">{d.review.name}</label>
+      <input class="input" id="r-name" name="name" type="text" autocomplete="given-name" aria-describedby="re-name" />
+      <p class="field-error" id="re-name" hidden>{d.review.errors.name}</p>
+    </div>
+    <div class="field">
+      <label for="r-product">{d.review.product}</label>
+      <select class="input" id="r-product" name="product">
+        <option value="">—</option>
+        {products.map((p) => <option value={p.data.name[lang]}>{p.data.name[lang]}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="r-message">{d.review.message}</label>
+      <textarea class="input" id="r-message" name="message" rows="3" aria-describedby="re-message"></textarea>
+      <p class="field-error" id="re-message" hidden>{d.review.errors.message}</p>
+    </div>
+    <button class="btn btn-secondary" type="submit">
+      <Icon name="whatsapp" size={20} />
+      {d.buttons.sendReview}
+    </button>
+  </form>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-review-form]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = (name: string) => ((form.elements.namedItem(name) as HTMLInputElement | null)?.value ?? '').trim();
+      const checks: [string, string][] = [
+        ['name', 're-name'],
+        ['message', 're-message'],
+      ];
+      let first: HTMLElement | null = null;
+      for (const [name, errorId] of checks) {
+        const ok = value(name).length >= 2;
+        const input = form.elements.namedItem(name) as HTMLElement | null;
+        document.getElementById(errorId)!.hidden = ok;
+        input?.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (!ok && !first) first = input;
+      }
+      if (first) {
+        first.focus();
+        return;
+      }
+      const ds = form.dataset;
+      const lines = [ds.intro, '', `${ds.lName}${ds.sep}${value('name')}`];
+      if (value('product')) lines.push(`${ds.lProduct}${ds.sep}${value('product')}`);
+      lines.push(`${ds.lMessage}${ds.sep}${value('message')}`);
+      const url = `https://wa.me/${ds.number}?text=${encodeURIComponent(lines.join('\n').replace(/ /g, ' '))}`;
+      const win = window.open(url, '_blank');
+      if (win) win.opener = null;
+      else window.location.href = url;
+    });
+  });
+</script>
+
+<style>
+  .review-box {
+    display: grid;
+    gap: 20px;
+  }
+
+  .review-text {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .review-form {
+    display: grid;
+    gap: 14px;
+    padding: 20px 16px;
+    border-radius: var(--radius-l);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .review-form .btn {
+    justify-self: start;
+  }
+
+  textarea.input {
+    resize: vertical;
+  }
+
+  @media (min-width: 900px) {
+    .review-box {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+    }
+
+    .review-form {
+      padding: 24px;
+    }
+  }
+</style>

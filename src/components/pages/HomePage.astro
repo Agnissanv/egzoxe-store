@@ -18,7 +18,8 @@ const { lang } = Astro.props;
 const d = t(lang);
 const products = await getProducts();
 const bundles = await getBundles();
-const featured = products.filter((p) => p.data.featured).slice(0, 4);
+// Produits mis en avant juste sous le héros : les plus demandés d'abord, puis les autres (8 au total).
+const featured = [...products.filter((p) => p.data.featured), ...products.filter((p) => !p.data.featured)].slice(0, 8);
 const shop = route('shop', lang);
 ---
 
@@ -37,14 +38,14 @@ const shop = route('shop', lang);
           <Icon name="arrow" size={18} />
         </a>
         <ul class="hero-points" role="list">
-          {
-            d.home.heroPoints.map((point) => (
-              <li>
-                <Icon name="check" size={18} />
-                {point}
-              </li>
-            ))
-          }
+          <li>
+            <Icon name="whatsapp" size={18} />
+            {d.home.heroPoints[0]}
+          </li>
+          <li>
+            <Icon name="cash" size={18} />
+            {d.home.heroPoints[1]}
+          </li>
         </ul>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -61,6 +62,21 @@ const shop = route('shop', lang);
             fetchpriority="high"
           />
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produits vedettes -->
+  <section class="section featured" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" id="featured-title">{d.home.featuredTitle}</h2>
+      </div>
+      <div class="product-grid">
+        {featured.map((product, i) => <ProductCard product={product} lang={lang} index={i} />)}
+      </div>
+      <div class="section-foot">
+        <a class="btn btn-secondary" href={shop}>{d.buttons.seeShop}</a>
       </div>
     </div>
   </section>
@@ -87,21 +103,6 @@ const shop = route('shop', lang);
           ))
         }
       </ul>
-    </div>
-  </section>
-
-  <!-- Produits vedettes -->
-  <section class="section featured" aria-labelledby="featured-title">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title" id="featured-title">{d.home.featuredTitle}</h2>
-      </div>
-      <div class="product-grid">
-        {featured.map((product) => <ProductCard product={product} lang={lang} />)}
-      </div>
-      <div class="section-foot">
-        <a class="btn btn-secondary" href={shop}>{d.buttons.seeShop}</a>
-      </div>
     </div>
   </section>
 
@@ -417,13 +418,14 @@ const shop = route('shop', lang);
   /* ---------- Grilles ---------- */
   .product-grid {
     display: grid;
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   @media (min-width: 600px) {
     .product-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
   }
 

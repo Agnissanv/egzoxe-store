@@ -24,7 +24,9 @@
     "decrease": "Decrease quantity",
     "increase": "Increase quantity",
     "breadcrumb": "Breadcrumb",
-    "filters": "Shop filters"
+    "filters": "Shop filters",
+    "search": "Search for a product",
+    "closeSearch": "Close search"
   },
   "nav": {
     "home": "Home",
@@ -61,7 +63,11 @@
     "openWhatsapp": "Open WhatsApp",
     "clearCart": "Empty cart",
     "remove": "Remove",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "add": "Add",
+    "sendReview": "Send my review",
+    "showFilters": "Filter",
+    "seeMore": "See more products"
   },
   "product": {
     "duration": "Recommended duration",
@@ -152,7 +158,13 @@
     "count": "{n} product(s)",
     "noResults": "No product matches. Try another need or another word.",
     "reset": "Show everything",
-    "bundlesBanner": "Want to order everything at once?"
+    "bundlesBanner": "Want to order everything at once?",
+    "browse": "Browse by",
+    "sort": "Sort by",
+    "sortDefault": "Default",
+    "sortPriceAsc": "Price, low to high",
+    "sortPriceDesc": "Price, high to low",
+    "sortName": "Name (A to Z)"
   },
   "bundles": {
     "title": "Bundles",
@@ -234,5 +246,19 @@
   },
   "notFound": {
     "text": "This page doesn't exist or has moved."
+  },
+  "review": {
+    "title": "Your review",
+    "text": "Tried one of our products? Tell us what you think. Your review is sent to us on WhatsApp.",
+    "name": "Your first name",
+    "product": "Product",
+    "message": "Your review",
+    "intro": "Hello EGZOXÉ store, here is my review:",
+    "errors": {
+      "name": "Enter your first name.",
+      "message": "Write your review."
+    },
+    "msgName": "First name",
+    "msgMessage": "Review"
   }
 }

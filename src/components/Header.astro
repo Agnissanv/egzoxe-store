@@ -43,8 +43,24 @@ const links: RouteKey[] = ['home', 'shop', 'blog', 'about', 'contact'];
         <a href={alternate.en} lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
       </div>
 
+      <details class="search-pop">
+        <summary aria-label={d.a11y.search}>
+          <Icon name="search" size={22} />
+        </summary>
+        <form class="search-panel" action={route("shop", lang)} method="get" role="search">
+          <div class="container search-row">
+            <label class="visually-hidden" for="header-search">{d.a11y.search}</label>
+            <input class="input" id="header-search" name="q" type="search" placeholder={d.shop.searchPlaceholder} autocomplete="off" />
+            <button class="btn btn-primary" type="submit">
+              <Icon name="search" size={18} />
+              <span class="visually-hidden">{d.a11y.search}</span>
+            </button>
+          </div>
+        </form>
+      </details>
+
       <a class="cart-link" href={route('cart', lang)} data-cart-link data-label={d.a11y.cart} data-items={d.a11y.cartItems}>
-        <Icon name="bag" size={24} />
+        <Icon name="cart" size={24} />
         <span class="visually-hidden" data-cart-sr>{d.a11y.cart}</span>
         <span class="cart-count" data-cart-count hidden>0</span>
       </a>
@@ -136,7 +152,7 @@ const links: RouteKey[] = ['home', 'shop', 'blog', 'about', 'contact'];
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 2px;
   }
 
   .lang-switch {
@@ -151,7 +167,7 @@ const links: RouteKey[] = ['home', 'shop', 'blog', 'about', 'contact'];
   .lang-switch a {
     display: inline-grid;
     place-items: center;
-    min-width: 36px;
+    min-width: 32px;
     min-height: 44px;
     text-decoration: none;
     color: var(--on-dark-muted);
@@ -170,8 +186,8 @@ const links: RouteKey[] = ['home', 'shop', 'blog', 'about', 'contact'];
     position: relative;
     display: inline-grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
   }
 
@@ -200,11 +216,56 @@ const links: RouteKey[] = ['home', 'shop', 'blog', 'about', 'contact'];
     display: none;
   }
 
+  .search-pop summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .search-pop summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .search-pop[open] summary,
+  .search-pop summary:hover {
+    background: rgb(255 249 240 / 0.1);
+  }
+
+  .search-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    padding: 12px 0 16px;
+    background: var(--green-night);
+    border-bottom: 1px solid rgb(255 249 240 / 0.12);
+    box-shadow: 0 16px 32px rgb(0 0 0 / 0.25);
+  }
+
+  .search-row {
+    display: flex;
+    gap: 8px;
+    max-width: 720px;
+  }
+
+  .search-row .input {
+    flex: 1;
+    border-color: transparent;
+  }
+
+  .search-row .btn {
+    padding-inline: 1rem;
+  }
+
   .nav-mobile summary {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     cursor: pointer;
     list-style: none;

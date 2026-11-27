@@ -132,7 +132,7 @@ const description = p.benefits[lang].filter((b) => !b.startsWith('[')).join('. '
             data-base-name={name}
             data-qty-source="#qty"
           >
-            <Icon name="bag" size={20} />
+            <Icon name="cart" size={20} />
             {d.buttons.addToCart}
           </button>
         </div>
@@ -414,13 +414,14 @@ const description = p.benefits[lang].filter((b) => !b.startsWith('[')).join('. '
 
   .related-grid {
     display: grid;
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   @media (min-width: 600px) {
     .related-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
   }
 

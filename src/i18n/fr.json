@@ -24,7 +24,9 @@
     "decrease": "Diminuer la quantité",
     "increase": "Augmenter la quantité",
     "breadcrumb": "Fil d'Ariane",
-    "filters": "Filtres de la boutique"
+    "filters": "Filtres de la boutique",
+    "search": "Rechercher un produit",
+    "closeSearch": "Fermer la recherche"
   },
   "nav": {
     "home": "Accueil",
@@ -61,7 +63,11 @@
     "openWhatsapp": "Ouvrir WhatsApp",
     "clearCart": "Vider le panier",
     "remove": "Retirer",
-    "backHome": "Retour à l'accueil"
+    "backHome": "Retour à l'accueil",
+    "add": "Ajouter",
+    "sendReview": "Envoyer mon avis",
+    "showFilters": "Filtrer",
+    "seeMore": "Voir plus de produits"
   },
   "product": {
     "duration": "Durée conseillée",
@@ -152,7 +158,13 @@
     "count": "{n} produit(s)",
     "noResults": "Aucun produit ne correspond. Essaie un autre besoin ou un autre mot.",
     "reset": "Tout afficher",
-    "bundlesBanner": "Envie de tout commander en une fois ?"
+    "bundlesBanner": "Envie de tout commander en une fois ?",
+    "browse": "Parcourir par",
+    "sort": "Trier par",
+    "sortDefault": "Par défaut",
+    "sortPriceAsc": "Prix croissant",
+    "sortPriceDesc": "Prix décroissant",
+    "sortName": "Nom (A à Z)"
   },
   "bundles": {
     "title": "Forfaits",
@@ -234,5 +246,19 @@
   },
   "notFound": {
     "text": "Cette page n'existe pas ou a été déplacée."
+  },
+  "review": {
+    "title": "Ton avis",
+    "text": "Tu as essayé un de nos produits ? Dis-nous ce que tu en penses. Ton avis nous est envoyé sur WhatsApp.",
+    "name": "Ton prénom",
+    "product": "Produit",
+    "message": "Ton avis",
+    "intro": "Bonjour EGZOXÉ store, voici mon avis :",
+    "errors": {
+      "name": "Indique ton prénom.",
+      "message": "Écris ton avis."
+    },
+    "msgName": "Prénom",
+    "msgMessage": "Avis"
   }
 }
