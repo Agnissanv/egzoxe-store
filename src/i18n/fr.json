@@ -293,6 +293,7 @@
     "description": "Conseils bien-être et explications simples sur les compléments alimentaires.",
     "intro": "Des conseils simples pour bien choisir et bien prendre tes compléments.",
     "read": "Lire l'article",
-    "back": "Tous les articles"
+    "back": "Tous les articles",
+    "readingTime": "{n} min de lecture"
   }
 }

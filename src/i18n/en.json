@@ -293,6 +293,7 @@
     "description": "Wellness tips and simple explanations about food supplements.",
     "intro": "Simple tips to choose and take your supplements well.",
     "read": "Read the article",
-    "back": "All articles"
+    "back": "All articles",
+    "readingTime": "{n} min read"
   }
 }

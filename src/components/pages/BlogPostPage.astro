@@ -5,7 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../Icon.astro';
 import site from '../../data/site.json';
 import { postPath, translationPath, type Post } from '../../lib/blog';
-import { t, type Lang } from '../../lib/i18n';
+import { fill, t, type Lang } from '../../lib/i18n';
 import { route } from '../../lib/routes';
 
 interface Props {
@@ -15,6 +15,8 @@ const { post } = Astro.props;
 const lang = post.data.lang as Lang;
 const d = t(lang);
 const { Content } = await render(post);
+// Temps de lecture : environ 200 mots par minute.
+const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).filter(Boolean).length / 200));
 const here = postPath(post.data.slug, lang);
 const there = await translationPath(post);
 const alternate = lang === 'fr' ? { fr: here, en: there } : { fr: there, en: here };
@@ -31,6 +33,7 @@ const alternate = lang === 'fr' ? { fr: here, en: there } : { fr: there, en: her
     <header class="page-head">
       <h1>{post.data.title}</h1>
       <p class="section-lead">{post.data.description}</p>
+      <p class="reading-time">{fill(d.blog.readingTime, { n: minutes })}</p>
     </header>
     {
       post.data.cover && (

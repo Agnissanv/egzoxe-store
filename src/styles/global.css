@@ -557,3 +557,41 @@ textarea {
 .page-body {
   padding-bottom: 72px;
 }
+
+.prose h3 {
+  margin-top: 1.4em;
+  font-size: 1.0625rem;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  background: var(--white);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--green-night);
+  color: var(--cream);
+  font-family: var(--font-head);
+  font-weight: 500;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.reading-time {
+  color: var(--ink-muted);
+  font-size: var(--fs-small);
+}
