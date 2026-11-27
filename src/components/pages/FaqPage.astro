@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import Txt from '../Txt.astro';
+import faq from '../../data/faq.json';
+import site from '../../data/site.json';
+import { t, type Lang } from '../../lib/i18n';
+import { routePair } from '../../lib/routes';
+import { waLink } from '../../lib/format';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+// Une mention « [à confirmer] » en fin de réponse reste visible tant qu'elle n'est pas fournie.
+const split = (a: string) => {
+  const m = a.match(/^(.*?)\s*(\[[^\]]+\])$/);
+  return m ? [m[1], m[2]] : [a, ''];
+};
+---
+
+<BaseLayout lang={lang} title={d.faqPage.title} description={d.faqPage.description} alternate={routePair('faq')} current="faq">
+  <div class="container page-body">
+    <header class="page-head">
+      <h1>{d.faqPage.title}</h1>
+      <p class="section-lead">{d.faqPage.intro}</p>
+    </header>
+    <div class="faq">
+      {
+        faq[lang].map((item) => {
+          const [answer, todo] = split(item.a);
+          return (
+            <details>
+              <summary>
+                <span>{item.q}</span>
+                <Icon name="chevron" size={20} />
+              </summary>
+              <p>
+                {answer} {todo && <Txt text={todo} />}
+              </p>
+            </details>
+          );
+        })
+      }
+    </div>
+    <p class="cta">
+      <a class="btn btn-secondary" href={waLink(site.whatsappNumber, d.message.hello)} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={20} />
+        {d.buttons.writeWhatsapp}
+      </a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 10px;
+    max-width: 48rem;
+  }
+
+  .faq details {
+    border-radius: var(--radius-m);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 14px 18px;
+    font-family: var(--font-head);
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary :global(svg) {
+    flex: none;
+    color: var(--green-leaf);
+    transition: transform 0.2s ease;
+  }
+
+  .faq details[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .faq details p {
+    padding: 0 18px 16px;
+    color: var(--ink-muted);
+  }
+
+  .cta {
+    margin-top: 32px;
+  }
+</style>

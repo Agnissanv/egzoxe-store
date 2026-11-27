@@ -1,11 +1,19 @@
 ---
-// Pages pas encore construites (étape suivante) : elles affichent « En préparation ».
-import ComingSoonPage from '../components/pages/ComingSoonPage.astro';
-import { COMING_SOON, ROUTES } from '../lib/routes';
-import { LANGS } from '../lib/i18n';
+// Pages d'information (FR et EN) : à propos, livraison, mentions légales, FAQ, contact, avis, blog.
+import TextPage from '../components/pages/TextPage.astro';
+import FaqPage from '../components/pages/FaqPage.astro';
+import ContactPage from '../components/pages/ContactPage.astro';
+import ReviewsPage from '../components/pages/ReviewsPage.astro';
+import BlogListPage from '../components/pages/BlogListPage.astro';
+import { ROUTES } from '../lib/routes';
+import { LANGS, type Lang } from '../lib/i18n';
+
+type Page = 'about' | 'delivery' | 'legal' | 'faq' | 'contact' | 'reviews' | 'blog';
 
 export function getStaticPaths() {
-  return COMING_SOON.flatMap((page) =>
+  // Défini ici : getStaticPaths ne voit pas les constantes du reste du fichier.
+  const pages: Page[] = ['about', 'delivery', 'legal', 'faq', 'contact', 'reviews', 'blog'];
+  return pages.flatMap((page) =>
     LANGS.map((lang) => ({
       params: { path: ROUTES[page][lang].replace(/^\/|\/$/g, '') },
       props: { page, lang },
@@ -13,7 +21,11 @@ export function getStaticPaths() {
   );
 }
 
-const { page, lang } = Astro.props;
+const { page, lang } = Astro.props as { page: Page; lang: Lang };
 ---
 
-<ComingSoonPage lang={lang} page={page} />
+{(page === 'about' || page === 'delivery' || page === 'legal') && <TextPage lang={lang} page={page} />}
+{page === 'faq' && <FaqPage lang={lang} />}
+{page === 'contact' && <ContactPage lang={lang} />}
+{page === 'reviews' && <ReviewsPage lang={lang} />}
+{page === 'blog' && <BlogListPage lang={lang} />}

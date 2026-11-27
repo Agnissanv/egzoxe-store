@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import { getPosts, postPath } from '../../lib/blog';
+import { t, type Lang } from '../../lib/i18n';
+import { routePair } from '../../lib/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const posts = await getPosts(lang);
+---
+
+<BaseLayout lang={lang} title={d.blog.title} description={d.blog.description} alternate={routePair('blog')} current="blog">
+  <div class="container page-body">
+    <header class="page-head">
+      <h1>{d.blog.title}</h1>
+      <p class="section-lead">{d.blog.intro}</p>
+    </header>
+    <ul class="posts" role="list">
+      {
+        posts.map((post) => (
+          <li class="post">
+            <span class="post-disc" aria-hidden="true" />
+            <h2>
+              <a href={postPath(post.data.slug, lang)}>{post.data.title}</a>
+            </h2>
+            <p>{post.data.description}</p>
+            <span class="link-arrow" aria-hidden="true">
+              {d.blog.read}
+              <Icon name="arrow" size={16} />
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .posts {
+    display: grid;
+    gap: 16px;
+  }
+
+  .post {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 22px;
+    border-radius: var(--radius-l);
+    background: var(--white);
+    border: 1px solid var(--line);
+    transition: border-color 0.15s ease;
+  }
+
+  .post:hover {
+    border-color: var(--green-night);
+  }
+
+  .post-disc {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 4px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+
+  .post:nth-child(3n + 2) .post-disc {
+    background: var(--green-bright);
+  }
+
+  .post:nth-child(3n + 3) .post-disc {
+    background: var(--peach);
+  }
+
+  .post h2 {
+    font-size: 1.1875rem;
+  }
+
+  /* Toute la carte est cliquable grâce au lien du titre. */
+  .post h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .post h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .post p {
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 900px) {
+    .posts {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+  }
+</style>

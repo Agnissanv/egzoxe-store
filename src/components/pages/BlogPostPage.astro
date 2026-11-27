@@ -1,0 +1,79 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import site from '../../data/site.json';
+import { postPath, translationPath, type Post } from '../../lib/blog';
+import { t, type Lang } from '../../lib/i18n';
+import { route } from '../../lib/routes';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const lang = post.data.lang as Lang;
+const d = t(lang);
+const { Content } = await render(post);
+const here = postPath(post.data.slug, lang);
+const there = await translationPath(post);
+const alternate = lang === 'fr' ? { fr: here, en: there } : { fr: there, en: here };
+---
+
+<BaseLayout lang={lang} title={post.data.title} description={post.data.description} alternate={alternate} current="blog">
+  <article class="container page-body">
+    <nav class="crumbs" aria-label={d.a11y.breadcrumb}>
+      <a href={route('blog', lang)}>
+        <Icon name="back" size={16} />
+        {d.blog.back}
+      </a>
+    </nav>
+    <header class="page-head">
+      <h1>{post.data.title}</h1>
+      <p class="section-lead">{post.data.description}</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="health-note note">
+      <Icon name="leaf" size={18} />
+      <span>{site.healthNote[lang]}</span>
+    </p>
+    <p class="cta">
+      <a class="btn btn-primary" href={route('shop', lang)}>{d.buttons.seeProducts}</a>
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .crumbs {
+    padding-top: 20px;
+    font-size: var(--fs-small);
+  }
+
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--ink);
+  }
+
+  .page-head {
+    padding-top: 8px;
+  }
+
+  .note {
+    max-width: 44rem;
+    margin-top: 32px;
+  }
+
+  .note :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--green-leaf);
+  }
+
+  .cta {
+    margin-top: 24px;
+  }
+</style>

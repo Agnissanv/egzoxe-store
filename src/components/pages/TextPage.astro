@@ -1,0 +1,47 @@
+---
+// Pages de texte rédigées en Markdown (src/content/pages/<langue>/<page>.md).
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import site from '../../data/site.json';
+import { t, type Lang } from '../../lib/i18n';
+import { routePair } from '../../lib/routes';
+import { waLink } from '../../lib/format';
+
+interface Props {
+  lang: Lang;
+  page: 'about' | 'delivery' | 'legal';
+}
+const { lang, page } = Astro.props;
+const d = t(lang);
+const entry = await getEntry('pages', `${lang}/${page}`);
+if (!entry) throw new Error(`Page manquante : src/content/pages/${lang}/${page}.md`);
+const { Content } = await render(entry);
+---
+
+<BaseLayout lang={lang} title={entry.data.title} description={entry.data.description} alternate={routePair(page)} current={page}>
+  <div class="container page-body">
+    <header class="page-head">
+      <h1>{entry.data.title}</h1>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    {
+      page !== 'legal' && (
+        <p class="cta">
+          <a class="btn btn-secondary" href={waLink(site.whatsappNumber, d.message.hello)} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={20} />
+            {d.buttons.writeWhatsapp}
+          </a>
+        </p>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .cta {
+    margin-top: 36px;
+  }
+</style>

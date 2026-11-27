@@ -240,10 +240,6 @@
   "toast": {
     "added": "Added to cart"
   },
-  "comingSoon": {
-    "badge": "Coming soon",
-    "text": "This page arrives in the next step. Meanwhile, explore the shop or message us on WhatsApp."
-  },
   "notFound": {
     "text": "This page doesn't exist or has moved."
   },
@@ -260,5 +256,43 @@
     },
     "msgName": "First name",
     "msgMessage": "Review"
+  },
+  "faqPage": {
+    "title": "Frequently asked questions",
+    "description": "Ordering, payment, delivery, course duration, directions: answers to the most common questions.",
+    "intro": "Can't find your answer? Message us on WhatsApp."
+  },
+  "contact": {
+    "title": "Let's talk",
+    "description": "Contact EGZOXÉ store on WhatsApp, by email or on TikTok.",
+    "intro": "A question about a product, an order or a delivery? The fastest way is WhatsApp.",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "emailTodo": "[professional address to create with the domain, e.g. contact@egzoxe.com]",
+    "tiktok": "TikTok",
+    "city": "City",
+    "formTitle": "Write to us",
+    "formIntro": "Your message is sent to us on WhatsApp.",
+    "name": "Your name",
+    "reach": "Your email or phone",
+    "message": "Your message",
+    "msgIntro": "Hello EGZOXÉ store,",
+    "msgName": "Name",
+    "msgReach": "Contact",
+    "errors": {
+      "name": "Enter your name.",
+      "message": "Write your message."
+    }
+  },
+  "reviewsPage": {
+    "description": "Reviews from EGZOXÉ store customers, shared on TikTok.",
+    "tiktokCta": "See the videos on TikTok"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Wellness tips and simple explanations about food supplements.",
+    "intro": "Simple tips to choose and take your supplements well.",
+    "read": "Read the article",
+    "back": "All articles"
   }
 }

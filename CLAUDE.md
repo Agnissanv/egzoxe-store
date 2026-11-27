@@ -25,7 +25,8 @@ Boutique en ligne **100 % statique** (aucune base de données, aucun serveur) qu
 ## Stack (en place)
 **Astro 7 en sortie statique** (pas d'adaptateur), contenus en JSON / Markdown, un petit script pour le panier. Détails dans `docs/07-technique.md` et `README.md`.
 - Aperçu de la maquette : GitHub Pages sur le compte d'Isaac (workflow `.github/workflows/apercu-github-pages.yml`, pages en `noindex`). L'hébergement final reste Cloudflare Pages.
-- Pages construites : accueil, boutique (filtres), fiches produit, forfaits, panier + message WhatsApp, en FR et EN. Les autres pages (blog, à propos, FAQ, avis, livraison, contact, mentions) affichent « En préparation » (`src/lib/routes.ts`, `COMING_SOON`).
+- Toutes les pages sont construites (FR et EN) : accueil, boutique (colonne « Parcourir par », tri, « Voir plus »), fiches produit, forfaits, panier + message WhatsApp, à propos, livraison, mentions légales (Markdown dans `src/content/pages/`), FAQ (`src/data/faq.json`), contact et avis (formulaires envoyés par WhatsApp en attendant Brevo), blog (`content/blog/`), plan du site `sitemap.xml`. Les informations manquantes restent visibles `[entre crochets]`.
+- Icônes : Lucide (`lucide-static`), via `src/components/Icon.astro`.
 - Ajout de produits : fait par l'agence pour l'instant. Garder **un fichier par produit** pour pouvoir brancher un espace d'admin (ex. Pages CMS) plus tard sans recoder.
 
 ## Règles de contenu (importantes — produits de santé)

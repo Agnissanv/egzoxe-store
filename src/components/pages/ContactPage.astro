@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import Txt from '../Txt.astro';
+import site from '../../data/site.json';
+import { t, type Lang } from '../../lib/i18n';
+import { routePair } from '../../lib/routes';
+import { waLink } from '../../lib/format';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const c = d.contact;
+---
+
+<BaseLayout lang={lang} title={c.title} description={c.description} alternate={routePair('contact')} current="contact">
+  <div class="container page-body">
+    <header class="page-head">
+      <h1>{c.title}</h1>
+      <p class="section-lead">{c.intro}</p>
+    </header>
+
+    <div class="contact-grid">
+      <ul class="channels" role="list">
+        <li class="channel channel-main">
+          <Icon name="whatsapp" size={26} />
+          <div>
+            <p class="label">{c.whatsapp}</p>
+            <p class="value">{site.whatsappDisplay}</p>
+          </div>
+          <a class="btn btn-primary" href={waLink(site.whatsappNumber, d.message.hello)} target="_blank" rel="noopener">
+            {d.buttons.writeWhatsapp}
+          </a>
+        </li>
+        <li class="channel">
+          <Icon name="mail" size={24} />
+          <div>
+            <p class="label">{c.email}</p>
+            <p class="value"><Txt text={c.emailTodo} /></p>
+          </div>
+        </li>
+        <li class="channel">
+          <Icon name="tiktok" size={22} />
+          <div>
+            <p class="label">{c.tiktok}</p>
+            <p class="value"><a href={site.tiktokUrl} target="_blank" rel="noopener">{site.tiktokHandle}</a></p>
+          </div>
+        </li>
+        <li class="channel">
+          <Icon name="pin" size={24} />
+          <div>
+            <p class="label">{c.city}</p>
+            <p class="value">{d.footer.city}</p>
+          </div>
+        </li>
+      </ul>
+
+      <form
+        class="contact-form"
+        data-contact-form
+        data-number={site.whatsappNumber}
+        data-intro={c.msgIntro}
+        data-sep={d.message.lineSep}
+        data-l-name={c.msgName}
+        data-l-reach={c.msgReach}
+        novalidate
+      >
+        <h2>{c.formTitle}</h2>
+        <p class="form-intro">{c.formIntro}</p>
+        <div class="field">
+          <label for="c-name">{c.name}</label>
+          <input class="input" id="c-name" name="name" type="text" autocomplete="name" aria-describedby="ce-name" />
+          <p class="field-error" id="ce-name" hidden>{c.errors.name}</p>
+        </div>
+        <div class="field">
+          <label for="c-reach">{c.reach}</label>
+          <input class="input" id="c-reach" name="reach" type="text" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="c-message">{c.message}</label>
+          <textarea class="input" id="c-message" name="message" rows="4" aria-describedby="ce-message"></textarea>
+          <p class="field-error" id="ce-message" hidden>{c.errors.message}</p>
+        </div>
+        <button class="btn btn-secondary" type="submit">
+          <Icon name="whatsapp" size={20} />
+          {d.buttons.send}
+        </button>
+      </form>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Pas de serveur : le message part sur WhatsApp (remplaçable par Brevo plus tard).
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = (name: string) => ((form.elements.namedItem(name) as HTMLInputElement | null)?.value ?? '').trim();
+      let first: HTMLElement | null = null;
+      for (const [name, errorId] of [
+        ['name', 'ce-name'],
+        ['message', 'ce-message'],
+      ]) {
+        const ok = value(name).length >= 2;
+        const input = form.elements.namedItem(name) as HTMLElement | null;
+        document.getElementById(errorId)!.hidden = ok;
+        input?.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (!ok && !first) first = input;
+      }
+      if (first) {
+        first.focus();
+        return;
+      }
+      const ds = form.dataset;
+      const lines = [ds.intro, '', value('message'), '', `${ds.lName}${ds.sep}${value('name')}`];
+      if (value('reach')) lines.push(`${ds.lReach}${ds.sep}${value('reach')}`);
+      const url = `https://wa.me/${ds.number}?text=${encodeURIComponent(lines.join('\n').replace(/ /g, ' '))}`;
+      const win = window.open(url, '_blank');
+      if (win) win.opener = null;
+      else window.location.href = url;
+    });
+  });
+</script>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  .channels {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+
+  .channel {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 16px 18px;
+    border-radius: var(--radius-m);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .channel > :global(svg) {
+    color: var(--green-leaf);
+  }
+
+  .channel-main > :global(svg) {
+    color: #1faa53;
+  }
+
+  .channel .btn {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+
+  .label {
+    font-size: var(--fs-caption);
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .value {
+    font-family: var(--font-head);
+    font-weight: 500;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 14px;
+    padding: 20px 16px;
+    border-radius: var(--radius-l);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .contact-form h2 {
+    font-size: 1.25rem;
+  }
+
+  .form-intro {
+    color: var(--ink-muted);
+    font-size: var(--fs-small);
+  }
+
+  .contact-form .btn {
+    justify-self: start;
+  }
+
+  textarea.input {
+    resize: vertical;
+  }
+
+  @media (min-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-form {
+      padding: 24px;
+    }
+  }
+</style>

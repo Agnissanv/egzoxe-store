@@ -503,3 +503,57 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Pages de texte ---------- */
+.page-head {
+  display: grid;
+  gap: 8px;
+  padding: 36px 0 24px;
+  max-width: 46rem;
+}
+
+.page-head h1 {
+  font-size: var(--fs-h1);
+}
+
+.prose {
+  max-width: 44rem;
+  font-size: 1.0625rem;
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.prose h2 {
+  margin-top: 1.8em;
+  font-size: 1.3rem;
+}
+
+.prose h2::before {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: var(--orange);
+  vertical-align: 0.12em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose a {
+  color: var(--green-leaf);
+}
+
+.page-body {
+  padding-bottom: 72px;
+}

@@ -45,4 +45,27 @@ const bundles = defineCollection({
   }),
 });
 
-export const collections = { products, bundles };
+// Pages de texte (à propos, livraison, mentions légales) : un fichier Markdown par langue.
+const pages = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
+  schema: z.object({ title: z.string(), description: z.string() }),
+});
+
+// Articles de blog (dossier content/blog/fr et content/blog/en).
+const blog = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./content/blog",
+    generateId: ({ data }) => `${data.lang}/${data.slug}`,
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    lang: z.enum(["fr", "en"]),
+    slug: z.string(),
+    translationOf: z.string().optional(),
+    date: z.coerce.date().optional(),
+  }),
+});
+
+export const collections = { products, bundles, pages, blog };

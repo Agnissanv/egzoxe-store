@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReviewForm from '../ReviewForm.astro';
+import Icon from '../Icon.astro';
+import Txt from '../Txt.astro';
+import reviews from '../../data/reviews.json';
+import site from '../../data/site.json';
+import { getProducts } from '../../lib/catalog';
+import { t, type Lang } from '../../lib/i18n';
+import { routePair } from '../../lib/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const products = await getProducts();
+---
+
+<BaseLayout lang={lang} title={d.nav.reviews} description={d.reviewsPage.description} alternate={routePair('reviews')} current="reviews">
+  <div class="container page-body">
+    <header class="page-head">
+      <h1>{d.home.reviewsTitle}</h1>
+      <p class="section-lead">{d.home.reviewsText}</p>
+      <p class="tiktok">
+        <a class="btn btn-outline btn-sm" href={site.tiktokUrl} target="_blank" rel="noopener">
+          <Icon name="tiktok" size={18} />
+          {d.reviewsPage.tiktokCta}
+        </a>
+      </p>
+    </header>
+
+    <ul class="reviews" role="list">
+      {
+        reviews.items.map((review) => (
+          <li class="review">
+            {review.isPlaceholder && <span class="chip-example">{d.reviews.exampleBadge}</span>}
+            <blockquote>
+              <p>
+                <Txt text={review.text[lang]} />
+              </p>
+            </blockquote>
+            <p class="review-author">
+              <Txt text={review.name} />, <Txt text={review.city} />
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="form-wrap">
+      <ReviewForm lang={lang} products={products} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tiktok {
+    margin-top: 6px;
+  }
+
+  .reviews {
+    display: grid;
+    gap: 14px;
+  }
+
+  .review {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    padding: 20px;
+    border-radius: var(--radius-l);
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .review blockquote {
+    margin: 0;
+    font-size: 1.0625rem;
+  }
+
+  .review-author {
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: var(--fs-small);
+  }
+
+  .form-wrap {
+    margin-top: 56px;
+  }
+
+  @media (min-width: 900px) {
+    .reviews {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+  }
+</style>

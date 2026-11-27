@@ -240,10 +240,6 @@
   "toast": {
     "added": "Ajouté au panier"
   },
-  "comingSoon": {
-    "badge": "En préparation",
-    "text": "Cette page arrive à la prochaine étape. En attendant, découvre la boutique ou écris-nous sur WhatsApp."
-  },
   "notFound": {
     "text": "Cette page n'existe pas ou a été déplacée."
   },
@@ -260,5 +256,43 @@
     },
     "msgName": "Prénom",
     "msgMessage": "Avis"
+  },
+  "faqPage": {
+    "title": "Questions fréquentes",
+    "description": "Commande, paiement, livraison, cure, mode d'emploi : les réponses aux questions les plus posées.",
+    "intro": "Tu ne trouves pas ta réponse ? Écris-nous sur WhatsApp."
+  },
+  "contact": {
+    "title": "Parlons-en",
+    "description": "Contacte EGZOXÉ store sur WhatsApp, par e-mail ou sur TikTok.",
+    "intro": "Une question sur un produit, une commande ou une livraison ? Le plus rapide, c'est WhatsApp.",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "emailTodo": "[adresse pro à créer avec le domaine, ex. contact@egzoxe.com]",
+    "tiktok": "TikTok",
+    "city": "Ville",
+    "formTitle": "Écris-nous",
+    "formIntro": "Ton message nous est envoyé sur WhatsApp.",
+    "name": "Ton nom",
+    "reach": "Ton e-mail ou téléphone",
+    "message": "Ton message",
+    "msgIntro": "Bonjour EGZOXÉ store,",
+    "msgName": "Nom",
+    "msgReach": "Contact",
+    "errors": {
+      "name": "Indique ton nom.",
+      "message": "Écris ton message."
+    }
+  },
+  "reviewsPage": {
+    "description": "Les avis de clients EGZOXÉ store, partagés sur TikTok.",
+    "tiktokCta": "Voir les vidéos sur TikTok"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Conseils bien-être et explications simples sur les compléments alimentaires.",
+    "intro": "Des conseils simples pour bien choisir et bien prendre tes compléments.",
+    "read": "Lire l'article",
+    "back": "Tous les articles"
   }
 }

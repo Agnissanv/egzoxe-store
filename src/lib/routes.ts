@@ -17,9 +17,6 @@ export const ROUTES = {
 
 export type RouteKey = keyof typeof ROUTES;
 
-/** Pages pas encore construites : elles affichent « En préparation ». */
-export const COMING_SOON = ['blog', 'about', 'faq', 'reviews', 'delivery', 'contact', 'legal'] as const satisfies readonly RouteKey[];
-
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /** Ajoute le préfixe de base (utile pour l'aperçu GitHub Pages). */

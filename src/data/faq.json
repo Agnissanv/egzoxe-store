@@ -1,0 +1,70 @@
+{
+  "fr": [
+    {
+      "q": "Comment commander ?",
+      "a": "Ajoute tes produits au panier, remplis ton nom, ta ville et ton adresse, puis appuie sur « Commander sur WhatsApp ». Le message est déjà écrit. Pas besoin de compte."
+    },
+    {
+      "q": "Comment payer ?",
+      "a": "En Côte d'Ivoire, tu paies à la livraison, en espèces. À l'étranger, nous convenons des modalités avec toi sur WhatsApp."
+    },
+    {
+      "q": "Où livrez-vous, et combien ça coûte ?",
+      "a": "Partout en Côte d'Ivoire et à l'étranger. Les frais dépendent de ton lieu de livraison : nous te les confirmons sur WhatsApp avant l'envoi."
+    },
+    {
+      "q": "Comment suivre ma commande ?",
+      "a": "Appuie sur « Suivre ma commande » : WhatsApp s'ouvre avec un message prêt à envoyer."
+    },
+    {
+      "q": "Combien de temps dure une cure ?",
+      "a": "La durée conseillée est indiquée sur la fiche de chaque produit et sur son emballage. Elle varie selon le produit."
+    },
+    {
+      "q": "Comment prendre mon produit ?",
+      "a": "Le mode d'emploi est sur chaque fiche. Une question ? Écris-nous sur WhatsApp."
+    },
+    {
+      "q": "Puis-je en prendre avec mes médicaments, si je suis enceinte ou si j'ai un problème de santé ?",
+      "a": "Demande d'abord l'avis de ton médecin ou de ton pharmacien. Les compléments alimentaires ne remplacent pas un traitement médical."
+    },
+    {
+      "q": "Les produits sont-ils authentiques ?",
+      "a": "Oui, ce sont des produits des marques YUPI et LIVEGOOD. [À confirmer avec Franck]"
+    }
+  ],
+  "en": [
+    {
+      "q": "How do I order?",
+      "a": "Add products to your cart, enter your name, city and address, then tap \"Order on WhatsApp\". The message is already written. No account needed."
+    },
+    {
+      "q": "How do I pay?",
+      "a": "In Côte d'Ivoire, you pay in cash on delivery. Abroad, we agree on the terms with you on WhatsApp."
+    },
+    {
+      "q": "Where do you deliver, and what does it cost?",
+      "a": "Across Côte d'Ivoire and abroad. Fees depend on your location and are confirmed on WhatsApp before shipping."
+    },
+    {
+      "q": "How do I track my order?",
+      "a": "Tap \"Track my order\": WhatsApp opens with a message ready to send."
+    },
+    {
+      "q": "How long does a course last?",
+      "a": "The recommended duration is on each product page and its packaging. It varies by product."
+    },
+    {
+      "q": "How do I take my product?",
+      "a": "Directions are on each product page. Questions? Message us on WhatsApp."
+    },
+    {
+      "q": "Can I take them with medication, if I'm pregnant or have a health condition?",
+      "a": "Ask your doctor or pharmacist first. Food supplements do not replace medical treatment."
+    },
+    {
+      "q": "Are the products genuine?",
+      "a": "Yes, they are YUPI and LIVEGOOD products. [To confirm with Franck]"
+    }
+  ]
+}
